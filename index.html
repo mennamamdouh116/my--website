@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics class sign-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Lexend,sans-serif;color:#12343b;background:#eef6f5 linear-gradient(#cfe3e1 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#cfe3e1 1px,transparent 1px),linear-gradient(90deg,#cfe3e1 1px,transparent 1px)}
+main{max-width:460px;margin:auto;padding:24px 16px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 4px}
+form{background:#fff;border:2px solid #12343b;padding:20px;box-shadow:6px 6px 0 #0f766e}
+label{display:block;margin-bottom:14px;font-weight:700}
+input,select,button{width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid #6b8f93;background:#fff;color:inherit}
+button{background:#0f766e;color:#fff;border:0;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #e0a100}
+</style>
+</head>
+<body>
+<main>
+<h1>Mathematics class sign-up</h1>
+<p>Enter your details and choose your appointment.</p>
+<form id="f">
+<label>Student name<input name="name" required autocomplete="name"></label>
+<label>Student phone<input name="phone" type="tel" required pattern="\+?[0-9 ]{8,15}" title="8 to 15 digits"></label>
+<label>Class<input name="klass" required placeholder="e.g. Secondary 1"></label>
+<label>Guardian’s phone<input name="guardian" type="tel" required pattern="\+?[0-9 ]{8,15}" title="8 to 15 digits"></label>
+<label>Appointment<select name="slot" required>
+<option value="">Choose a time</option>
+<!-- Edit these times -->
+<option>Saturday 4:00 PM</option>
+<option>Monday 4:00 PM</option>
+<option>Wednesday 6:00 PM</option>
+</select></label>
+<button>Book appointment</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+const URL_ = "https://script.google.com/macros/s/AKfycbzrxDXWLQmwSuyk85iLNf2dPxmr_8ztRpfk6eKS3WZgugh4Du8-OiU2qTzq2Dain1XA/exec";
+const f = document.getElementById("f"), msg = document.getElementById("msg");
+f.onsubmit = async e => {
+  e.preventDefault();
+  if (!URL_.startsWith("https://")) { msg.textContent = "Not connected yet: add the web app URL in index.html."; return; }
+  const b = f.querySelector("button");
+  b.disabled = true; msg.textContent = "Saving…";
+  try {
+    const r = await fetch(URL_, {method: "POST", body: new URLSearchParams(new FormData(f))});
+    if (!(await r.json()).ok) throw 0;
+    msg.textContent = "Booked. See you in class.";
+    f.reset();
+  } catch {
+    msg.textContent = "Could not confirm your booking. Check your connection, or ask your teacher before trying again.";
+  }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>
